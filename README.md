@@ -242,11 +242,11 @@ notes) and some small sets that we recomputed by a search and that were known to
 far as we know, and nothing here settles it. The three bounds on t for orders 2^t m are far from the best claimed ones.
 
 The skew table stops at 352. A skew Hadamard matrix of order 356 was announced in 2026 by V. Russo and T. Vincent
-(github.com/vxvware/goethals-seidel-challenge, not reviewed). We chose not to include its data: they are in an online repository
-that states no licence. Some data that we do include also come without an explicit right of reuse. These are sequences and sets
-printed in papers, in journals or on arXiv, which we cite, and `CREDITS.md` lists them with the terms we found. The library also
-has skew certificates of ten orders above 352, which the table does not use: 364, 372, 388, 396, 436, 508, 652, 956, 964 and
-988 (`HC.T3.skewCert_364` and so on).
+(github.com/vxvware/goethals-seidel-challenge, not reviewed). Its data are under CC BY 4.0 since 28 December 2026 (file
+LICENSE-DATA of that repository), and this version does not contain them yet. Some data that we do include come without an
+explicit right of reuse. These are sequences and sets printed in papers, in journals or on arXiv, which we cite, and
+`CREDITS.md` lists them with the terms we found. The library also has skew certificates of ten orders above 352, which the table
+does not use: 364, 372, 388, 396, 436, 508, 652, 956, 964 and 988 (`HC.T3.skewCert_364` and so on).
 
 Licence: Apache License 2.0, except for the data in the thirteen files named below, which come from GPL sources. Other data
 taken from other people may carry its own terms, listed in `CREDITS.md`. The licence notice for the matrix of order 3452 is
