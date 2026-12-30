@@ -10,23 +10,20 @@ the plain definitions say the same thing.
 What is NOT claimed.
 * The Hadamard conjecture is open. `HadamardConjecture` and `SkewHadamardConjecture` are definitions.
 * No skew Hadamard matrix of order 404 is known to us, and nothing here says that none exists.
-* No new matrix is given. Every matrix behind the three tables comes from a cited source or construction
+* No new matrix is given. Every matrix behind the tables comes from a cited source or construction
   (CREDITS.md; above 1000, also the headers of the certificate files imported by HC/T3/Table2000.lean). Some
   sources are recent and not refereed: see section 2.
 * No novelty and no record. These are known or elementary statements, restated.
 
-
-Separate AI agents, which did not see the comments or the proofs, also read these statements. Four added later
-(`hadamard_up_to_2000`, `hadamardConjecture_iff`, `skewHadamardConjecture_iff`, `searchHit404_iff_quad`)
-were not read that way. The points the readers raised are in the comments below.
-The bound of the skew table was larger when they read it; the rest of that statement is the same.
-
+Separate AI agents, which did not see the comments or the proofs, also read most of these statements. They did
+not read `hadamard_up_to_2000`, `hadamardConjecture_iff`, `skewHadamardConjecture_iff`, `searchHit404_iff_quad`, or
+the bound of `skew_hadamard_up_to_352`. The points the readers raised are in the comments below.
 
 How to check, from the folder lean/:
   lake build HC.Public                     (compiles this file and all it uses)
   lake env leanchecker HC.Public           (replays this module in the kernel)
 
-Section 8 makes the build fail if one of the 32 theorems listed there uses an axiom other than `propext`,
+Section 8 makes the build fail if one of the 33 theorems listed there uses an axiom other than `propext`,
 `Classical.choice`, `Quot.sound`. The other 5 only link definitions. Some proofs in the library evaluate
 finite checks in the kernel (`decide +kernel`). None uses `native_decide`.
 
@@ -39,6 +36,7 @@ import HC.Asym.Main
 import HC.Asym5.Main
 import HC.Sub.Main
 import HC.T3.Table2
+import HC.T3.SkewTable400
 import HC.T3.Table2000
 import HC.Obst2.Bound
 import HC.ThreeSq.Main
@@ -169,10 +167,9 @@ theorem conjecture_iff_exponent_two :
 
 Some of these orders were settled only recently, by others. The plain table contains 668, 716 and 892,
 taken from a preprint of 19 November 2026 that is not peer reviewed. The kernel checks a proof for every
-order, so the three theorems do not rest on a source being refereed. Names and sources:
-CREDITS.md. The skew table stops at 352; a skew Hadamard matrix of order 356 was announced in 2026
-by V. Russo and T. Vincent (github.com/vxvware/goethals-seidel-challenge, not reviewed), and its data are not
-part of this library.
+order, so the four theorems do not rest on a source being refereed. Names and sources:
+CREDITS.md. The skew table goes up to 400 and contains the one up to 352. Order 356 in it uses four sequences of
+V. Russo and T. Vincent (2026, github.com/vxvware/goethals-seidel-challenge, CC BY 4.0). Their result is not refereed.
 
 The table up to 2000 contains the table up to 1000. For 1132, 1244, 1388, 1436, 1676, 1772, 1916, 1948 and 1964
 its data come from the same preprint. Every order in it was known before this file. Sources above 1000: the
@@ -193,9 +190,14 @@ order `4k`. Skew order 404 is open as far as we know (section 7). -/
 theorem skew_hadamard_up_to_352 (k : ℕ) (hk : 0 < k) (h : 4 * k ≤ 352) : SkewHadamardOrder (4 * k) :=
   (skewHadamardOrder_iff _).mpr (T3.skew_table_352 k hk h)
 
+/-- **Every skew order up to 400.** For every `k ≥ 1` with `4k ≤ 400` there is a skew Hadamard matrix of
+order `4k`. -/
+theorem skew_hadamard_up_to_400 (k : ℕ) (hk : 0 < k) (h : 4 * k ≤ 400) : SkewHadamardOrder (4 * k) :=
+  (skewHadamardOrder_iff _).mpr (T3.skew_table_400 k hk h)
+
 /-! ## 3. Constructions -/
 
-/-- **Goethals–Seidel.** Four `±1` sequences of length `n` whose autocorrelations add up to `0` at every
+/-- **Goethals-Seidel.** Four `±1` sequences of length `n` whose autocorrelations add up to `0` at every
 non-zero shift give a Hadamard matrix of order `4n`. -/
 theorem goethals_seidel (n : ℕ) [NeZero n] (a b c d : ZMod n → ℤ)
     (ha : ∀ x, a x = 1 ∨ a x = -1) (hb : ∀ x, b x = 1 ∨ b x = -1)
@@ -204,7 +206,7 @@ theorem goethals_seidel (n : ℕ) [NeZero n] (a b c d : ZMod n → ℤ)
     HadamardOrder (4 * n) :=
   (hadamardOrder_iff _).mpr (goethalsSeidel n a b c d ha hb hc hd h)
 
-/-- The hypotheses of the skew form of Goethals–Seidel: four `±1` sequences of length `n`, the first of
+/-- The hypotheses of the skew form of Goethals-Seidel: four `±1` sequences of length `n`, the first of
 skew type (`a 0 = 1` and `a (-x) = - a x` for `x ≠ 0`), autocorrelations adding up to `0` at every
 non-zero shift. Nothing is asked of `b`, `c`, `d` beyond `±1` and the sums. Only odd `n` can occur
 (`skewQuad_odd`). -/
@@ -219,7 +221,7 @@ theorem skewQuad_iff {n : ℕ} [NeZero n] {a b c d : ZMod n → ℤ} :
   ⟨fun ⟨h1, h2, h3, h4, h5, h6, h7⟩ => ⟨h1, h2, h3, h4, h5, h6, h7⟩,
    fun h => ⟨h.ha, h.hb, h.hc, h.hd, h.a_zero, h.a_skew, h.paf_sum⟩⟩
 
-/-- **Goethals–Seidel, skew form.** If moreover the first sequence is of skew type, the matrix of order
+/-- **Goethals-Seidel, skew form.** If moreover the first sequence is of skew type, the matrix of order
 `4n` is skew Hadamard. -/
 theorem skew_goethals_seidel (n : ℕ) [NeZero n] (a b c d : ZMod n → ℤ) (h : SkewQuad n a b c d) :
     SkewHadamardOrder (4 * n) :=
@@ -265,7 +267,6 @@ theorem order_two_pow_mul_of_log_five (m t : ℕ) (hm : 0 < m) (ht : 6 * (Nat.lo
 journal when we read it). The same as soon as `t ≥ 2^(4 s + 8)`, where `s` is
 the integer part of `√(log₂ log₂ m)`. Mind the two levels: the bound on `t` is itself a power of 2, and it
 is at least 256 for every `m`. -/
-
 theorem order_two_pow_mul_subpower (m t : ℕ) (hm : 0 < m)
     (ht : 2 ^ (4 * Nat.sqrt (Nat.log 2 (Nat.log 2 m)) + 8) ≤ t) : HadamardOrder (2 ^ t * m) :=
   (hadamardOrder_iff _).mpr (hasOrder_of_klineBound m t hm ht)
@@ -273,7 +274,7 @@ theorem order_two_pow_mul_subpower (m t : ℕ) (hm : 0 < m)
 /-! ## 5. Sums of three squares -/
 
 /-- **Legendre, Gauss.** A natural number is a sum of three squares if and only if it is not of the form
-`4^a (8b + 7)`. (The obstruction theorems of the library use it; Mathlib, at the revision used here, does not.) -/
+`4^a (8b + 7)`. (The obstruction theorems of the library use it; Mathlib, at the revision used here, does not have it.) -/
 theorem three_squares (n : ℕ) :
     (∃ x y z : ℕ, x ^ 2 + y ^ 2 + z ^ 2 = n) ↔ ¬ ∃ a b : ℕ, n = 4 ^ a * (8 * b + 7) :=
   ThreeSq.sum_three_squares_iff n
@@ -373,8 +374,7 @@ theorem skew404_hits_by_shifts {a b c d : ZMod 101 → ℤ} (h : SearchHit404 a 
   exact (searchHit404_iff.mp h).exists_shifts
 
 /-- **With a multiplier.** If moreover `a` is unchanged by a multiplier `u ≠ 1` with `u^5 = 1`, one hit
-gives at least `5 · 101³ = 5151505` different hits with the same `a`.
--/
+gives at least `5 · 101³ = 5151505` different hits with the same `a`. -/
 theorem skew404_hits_with_multiplier {a b c d : ZMod 101 → ℤ} (h : SearchHit404 a b c d)
     (u : (ZMod 101)ˣ) (hu1 : u ≠ 1) (hu5 : u ^ 5 = 1) (hinv : ∀ x, a (u * x) = a x) :
     ∃ S : Finset ((ZMod 101 → ℤ) × (ZMod 101 → ℤ) × (ZMod 101 → ℤ)),
@@ -426,8 +426,6 @@ def a11 : ZMod 11 → ℤ := fun x => if x.val ≤ 5 then 1 else -1
 /-- **The same method at length 11, where the pools can be complete.** The first sequence `++++++-----`
 cannot be completed to a `SkewQuad` of length 11. This is about one first sequence, not about order 44:
 a skew Hadamard matrix of order 44 exists (`skew_hadamard_up_to_352`). -/
-
-
 theorem no_completion_11 : ¬ ∃ b c d, SkewQuad 11 a11 b c d := by
   have h : a11 = Cert.ofMask 11 1984 := by
     funext x
@@ -438,7 +436,7 @@ theorem no_completion_11 : ¬ ∃ b c d, SkewQuad 11 a11 b c d := by
 
 /-! ## 8. Checks
 
-The definitions can be met and can fail. The 32 theorems listed below use no axiom beyond the three
+The definitions can be met and can fail. The 33 theorems listed below use no axiom beyond the three
 standard ones: `#guard_msgs` makes the build fail if a printed list changes. -/
 
 /-- The definition is met: order 2. -/
@@ -452,8 +450,12 @@ example : ¬ HadamardOrder 6 := fun h => by
 /-- A matrix that the table gives and no formula above does: order 668. -/
 example : HadamardOrder 668 := hadamard_up_to_1000 167 (by norm_num) (by norm_num)
 
-/-- The last skew order of the table. -/
+/-- The last skew order of each skew table. -/
 example : SkewHadamardOrder 352 := skew_hadamard_up_to_352 88 (by norm_num) (by norm_num)
+example : SkewHadamardOrder 400 := skew_hadamard_up_to_400 100 (by norm_num) (by norm_num)
+
+/-- The skew order that the second skew table adds data for: 356. -/
+example : SkewHadamardOrder 356 := skew_hadamard_up_to_400 89 (by norm_num) (by norm_num)
 
 /-- The third bound at `m = 1`: `Nat.log 2 1 = 0`, so the bound is `2^8 = 256`. -/
 example : 2 ^ (4 * Nat.sqrt (Nat.log 2 (Nat.log 2 1)) + 8) = 256 := by simp
@@ -492,6 +494,9 @@ info: 'HC.Public.conjecture_iff_exponent_two' depends on axioms: [propext, Class
 
 /-- info: 'HC.Public.skew_hadamard_up_to_352' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms skew_hadamard_up_to_352
+
+/-- info: 'HC.Public.skew_hadamard_up_to_400' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms skew_hadamard_up_to_400
 
 /-- info: 'HC.Public.goethals_seidel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms goethals_seidel

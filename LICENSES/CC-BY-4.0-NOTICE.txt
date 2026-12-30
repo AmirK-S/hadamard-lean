@@ -1,0 +1,15 @@
+Notice for the data of one file: lean/HC/T3/Cert/S356.lean
+
+The four sequences in that file are data of Vincent Russo and Trevor Vincent, from "Hunting Hadamards",
+https://hadamards.com, entry n89-eec2e43c042090883c04.
+
+Copyright 2026 Vincent Russo and Trevor Vincent.
+
+They are licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). Its text is at
+https://creativecommons.org/licenses/by/4.0/legalcode and a summary at https://creativecommons.org/licenses/by/4.0/
+
+What was changed: the four rows are written as four integers, nothing else. The authors did not review or endorse this
+library. The licence gives the data as they are, with no warranty.
+
+The source, the citation the authors ask for and the finders they name are in CREDITS.md, section "Skew order 356".
+This notice is a pointer. It is not the text of the licence.

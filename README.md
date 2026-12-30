@@ -1,17 +1,19 @@
 # HC: Hadamard matrices in Lean 4
 
 A Lean 4 library of proofs that Hadamard matrices of certain orders exist, built on Mathlib.
-It contains three tables, several theorems of others, some data, checks of matrices of 54 orders above 1000, and a few
+It contains four tables, several theorems of others, some data, checks of matrices of 54 orders above 1000, and a few
 small results of our own. Every one of those orders was announced or known before.
 The Hadamard conjecture and the skew Hadamard conjecture are open. Nothing here proves them.
 
 ## What is proved
-Start with `lean/HC/Public.lean`: 37 theorems, most stated with plain definitions.
+Start with `lean/HC/Public.lean`: 38 theorems, most stated with plain definitions.
 
 Tables:
 - `HC.Public.hadamard_up_to_1000`: a Hadamard matrix of order 4k for every k >= 1 with 4k <= 1000.
 - `HC.Public.hadamard_up_to_2000`: the same for every k >= 1 with 4k <= 2000. It contains the table above.
-- `HC.Public.skew_hadamard_up_to_352`: a skew one for every k >= 1 with 4k <= 352. See "Limits and licence" for why it stops there.
+- `HC.Public.skew_hadamard_up_to_352`: a skew one for every k >= 1 with 4k <= 352.
+- `HC.Public.skew_hadamard_up_to_400`: the same for every k >= 1 with 4k <= 400. It contains the table above. The only new data
+  it needed are those of order 356, of V. Russo and T. Vincent: see "Limits and licence".
 `CREDITS.md` says where the matrices and constructions come from. Some of those sources are not peer reviewed.
 
 The table up to 2000 is a check of known mathematics. No order in it is a new one: each was classical or announced by
@@ -190,11 +192,11 @@ know them, so we do not claim that they are new.
   limit the rest of the paper.
 
 ## Numbers
-- 231 Lean files and 51273 lines, comments included. That is `lean/HC.lean` and every file of this library
+- 233 Lean files and 51427 lines, comments included. That is `lean/HC.lean` and every file of this library
   that it imports.
-- 2565 theorems: lines of the source that declare a `theorem`. Of these, 998 are in the 120 certificate files of
+- 2570 theorems: lines of the source that declare a `theorem`. Of these, 999 are in the 121 certificate files of
   `lean/HC/T3/Cert`, which scripts generated from the data; most of them are small steps of one computation. To recount,
-  from the top folder (for the 998, give only `lean/HC/T3/Cert` as the place to search):
+  from the top folder (for the 999, give only `lean/HC/T3/Cert` as the place to search):
 
       grep -rhE '^(@\[[^]]*\] )?((private|protected|nonrec|noncomputable) )*theorem ' lean/HC.lean lean/HC | wc -l
 
@@ -209,14 +211,15 @@ We did not run this command on this copy. It builds several modules at once, and
 
 To see the axioms of a theorem, put `import HC` and `#print axioms HC.Public.hadamard_up_to_1000` in
 `lean/Check.lean`, then run `lake env lean Check.lean` from `lean/`.
-This copy of 231 modules was not built from scratch in one go. Its compiled files were made in several passes on 27 and 28
+This copy of 233 modules was not built from scratch in one go. Its compiled files were made in several passes on 27 and 28
 December 2026, on a laptop with 32 GB of memory, and only new or changed modules were compiled again. The largest
 certificate, order 7204, took 814 seconds, on a machine that was also doing other work.
+Some modules were compiled again on 30 December 2026; their compiled files came out identical.
 Mathlib was already compiled on that machine and was reused, so `lake exe cache get` itself was not tried.
-On this copy of 231 modules we reran the counts and the axiom audit of every module that holds declarations
-(230; `HC.lean` only imports). We also replayed it with `leanchecker`, one module at a time, on 28 December 2026: in the last run, from
-20:48 to 21:29, the 52 modules whose compiled file, or one under it in the library, was new or had changed. The other 179 had been
-replayed earlier that day, and their compiled files and those under them have not changed since. The Lean kernel accepted all 231 modules.
+On this copy of 233 modules we reran the counts and the axiom audit of every module that holds declarations (232; `HC.lean` only
+imports). We also replayed it with `leanchecker`, one module at a time, on 28 December 2026: from 23:36 to 23:38, the 4 modules
+whose compiled file, or one under it in the library, was new or had changed. The other 229 had been replayed earlier that day,
+and their compiled files and those under them have not changed since. The Lean kernel accepted all 233 modules.
 Such a replay trusts Mathlib and Lean itself (its library and its kernel). We did not run `leanchecker --fresh` or
 `lake comparator`. To replay one module after a build: `cd lean && lake env leanchecker HC.Paley`. `leanchecker`
 takes the name as a prefix: `HC` replays the whole library at once, `HC.T3` everything in the folder `HC/T3`, and that
@@ -234,6 +237,9 @@ Other Lean proofs about Hadamard matrices are public. We did not build or run th
 - The vxvware repository `goethals-seidel-challenge` states a Lean theorem giving a skew matrix of order 476.
 - OpenAI states a Lean proof of the circulant Hadamard conjecture (a different question;
   github.com/openai/math, lean/docs/179.md).
+- A repository of 27 December 2026 (github.com/liuhua3251/hadamard-first-cases-668, Apache-2.0) states Lean proofs of every
+  order 4k up to 664, with Paley's constructions, Miyamoto's theorem and explicit Goethals-Seidel quadruples for 16 orders. We
+  read only its README.
 
 ## Limits and licence
 No order here is new, and we claim no new matrix. Where a script of ours put a matrix together, the theorem is other people's,
@@ -241,16 +247,17 @@ and so are the ingredients, except the border of order 2148 (found by a small se
 notes) and some small sets that we recomputed by a search and that were known to exist. Skew order 404 is open as
 far as we know, and nothing here settles it. The three bounds on t for orders 2^t m are far from the best claimed ones.
 
-The skew table stops at 352. A skew Hadamard matrix of order 356 was announced in 2026 by V. Russo and T. Vincent
-(github.com/vxvware/goethals-seidel-challenge, not reviewed). Its data are under CC BY 4.0 since 28 December 2026 (file
-LICENSE-DATA of that repository), and this version does not contain them yet. Some data that we do include come without an
-explicit right of reuse. These are sequences and sets printed in papers, in journals or on arXiv, which we cite, and
-`CREDITS.md` lists them with the terms we found. The library also has skew certificates of ten orders above 352, which the table
-does not use: 364, 372, 388, 396, 436, 508, 652, 956, 964 and 988 (`HC.T3.skewCert_364` and so on).
+The skew table goes up to 400. For order 356 it uses four sequences found by V. Russo and T. Vincent and announced in 2026
+(github.com/vxvware/goethals-seidel-challenge). Their result is not refereed. What our Lean proof checks is that these four
+sequences give a skew Hadamard matrix of order 356. The data are under CC BY 4.0, and `CREDITS.md` has the credit. Some data
+that we do include come without an explicit right of reuse. These are sequences and sets printed in papers, in journals or on
+arXiv, which we cite, and `CREDITS.md` lists them with the terms we found. The library also has skew certificates of six orders
+above 400, which the tables do not use: 436, 508, 652, 956, 964 and 988 (`HC.T3.skewCert_436` and so on).
 
-Licence: Apache License 2.0, except for the data in the thirteen files named below, which come from GPL sources. Other data
-taken from other people may carry its own terms, listed in `CREDITS.md`. The licence notice for the matrix of order 3452 is
-there too, and the attributions for the data of the other orders above 1000.
+Licence: Apache License 2.0, except for the data in the fourteen files named below. In thirteen of them the data come from GPL
+sources, and in one they are under CC BY 4.0. Other data taken from other people may carry its own terms, listed in
+`CREDITS.md` (some of them are under CC BY 4.0 too). The licence notice for the matrix of order 3452 is there too, and the
+attributions for the data of the other orders above 1000.
 
 Thirteen files hold data that come from SageMath source files, which are distributed under the GNU General Public License,
 version 2 or later. We do not offer these data under the Apache License: they stay under the terms they came with, the GPL,
@@ -270,3 +277,8 @@ SageMath source file:
 - `lean/HC/T3/Cert/S372.lean`
 
 In `lean/HC/T3/Cert/R1852.lean` the rows of the matrix are built from the data of `lean/HC/T3/Cert/S116.lean`.
+
+One file holds the data of V. Russo and T. Vincent for skew order 356, copyright 2026 Vincent Russo and Trevor Vincent. We do not
+offer these data under the Apache License: they stay under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The notice is
+in `LICENSES/CC-BY-4.0-NOTICE.txt`:
+- `lean/HC/T3/Cert/S356.lean`

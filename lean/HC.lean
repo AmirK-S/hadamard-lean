@@ -15,6 +15,7 @@ import HC.Asym5.Main
 import HC.Sub.Main
 import HC.T3.Table
 import HC.T3.Table2
+import HC.T3.SkewTable400
 import HC.T3.Cert.F3452
 import HC.T3.BorderCheck
 import HC.T3.Cert.B3452

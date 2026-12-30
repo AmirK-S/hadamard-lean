@@ -1,7 +1,7 @@
 # Credits
 
 This file says where the matrices, sequences and theorems come from. It is not legal advice.
-"Terms" repeats what we saw stated at the source, as noted on 24 December 2026 (28 December for order 532 and for the orders above 1000). It is not a reading of
+"Terms" repeats what we saw stated at the source, as noted on 24 December 2026 (28 December for order 532, for skew order 356 and for the orders above 1000). It is not a reading of
 what those terms allow. The Lean kernel checks a proof for every order, so the truth of a result does not rest
 on a source being right. Skew orders are marked "s". Many sources give a construction or the data we used
 without being the people who settled that order; this list is credit for data and constructions, not a
@@ -10,9 +10,9 @@ statement of who came earlier.
 
 ## Data behind the table up to 1000 and the skew table
 
-The table up to 2000 uses these too. Its certificates above 1000 have their own sections below. The skew table stops at 352. The
-library also has skew certificates of ten orders above 352: 364, 372, 388, 396, 436, 508, 652, 956, 964 and 988. Each has its own
-theorem, and the table does not use them.
+The table up to 2000 uses these too. Its certificates above 1000 have their own sections below. There are two skew tables, up to 352
+and up to 400. The library also has skew certificates of six orders above 400: 436, 508, 652, 956, 964 and 988. Each has its own
+theorem, and the tables do not use them.
 
 | Orders | Source | Terms as found |
 |---|---|---|
@@ -30,6 +30,7 @@ theorem, and the table does not use them.
 | 292, 372, 276s, 292s | D. Z. Djokovic, arXiv:2301.02751v3 | CC BY 4.0 |
 | 756, 836 (base sequences) | D. Z. Djokovic, arXiv:1002.1414 | arXiv non-exclusive 1.0; journal version CC BY 3.0 |
 | 652, 964, 268s, 652s, 964s | D. Z. Djokovic, Bull. Austral. Math. Soc. 45 (1992) | copyright Australian Mathematical Society; no open licence seen |
+| 356s | V. Russo and T. Vincent, "Hunting Hadamards", https://hadamards.com, 2026; not refereed. See "Skew order 356" below | CC BY 4.0 |
 | 324s | D. Z. Djokovic, Australas. J. Combin. 10 (1994) | journal allows any lawful use; no named licence |
 | 532 = 4 x 19 x 7 | put together by a script of ours: base sequences BS(10,9) printed by D. Z. Djokovic, arXiv:1002.1414, Table 3; Williamson matrices of order 7 of R. J. Turyn (1972, not read; as E. Spence states his construction), recomputed by us; theorem of J. Cooper and J. Wallis (1972), as the survey arXiv:2610.27175v3 states it. The order was known before. The paper of H. Kharaghani, A. Mohammadian, B. Tayfeh-Rezaie and V. Zaitsev, arXiv:2605.08661, has its own quadruple for this order, which this library does not use | arXiv non-exclusive 1.0 for the base sequences (journal version CC BY 3.0); for Turyn and for Cooper and Wallis see "Computed by us" below |
 | 668, 716, 892 | preprint hexagon:2611.00637v1, not peer reviewed. Byline: Claude. Contributed by E. Hasani, A. Nellore, R. Ward. See "The preprint hexagon:2611.00637v1" below | CC0 1.0 |
@@ -40,6 +41,26 @@ licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). We chan
 
 Order 652: in the paper the first of the four sets is of skew type, and `lean/HC/T3/Cert/C652.lean` proves that the matrix built from
 these data is skew. We did not check whether the paper itself presents its matrix of this order as skew.
+
+## Skew order 356
+
+The four sequences of `lean/HC/T3/Cert/S356.lean` were found by Vincent Russo and Trevor Vincent. Our Lean proof checks that these
+four sequences give a skew Hadamard matrix of order 356. Their result is not refereed: the page of the entry says that it has not
+been reviewed and that they do not claim priority.
+
+- Citation they ask for: V. Russo and T. Vincent, "Hunting Hadamards", https://hadamards.com, 2026, doi 10.5281/zenodo.25724353.
+- Entry: n89-eec2e43c042090883c04, https://hadamards.com/entries/n89-eec2e43c042090883c04.html. The page names "vxvware" as the finder
+  and `vprusso` as the submitter (22 November 2026). As source of the rows it names their own run, a "three-pool join with a fixed skew
+  block" at n = 89, 21 to 22 November 2026. For what was known about the order it names D. Z. Djokovic, arXiv:2301.02751, and M. Cati
+  and D. V. Pasechnik, arXiv:2411.18897, among others. It says that these two papers are not the source of the rows.
+- File we read: `evidence/participants/pool-join/skew-89.txt` of github.com/vxvware/goethals-seidel-challenge, commit
+  6c110dba8d70cdc348f544c3443e5c5ea775402d.
+- Copyright 2026 Vincent Russo and Trevor Vincent. Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/), as the file `LICENSE-DATA` of their repository states since commit 92b528654b42 of
+  28 December 2026. We do not offer these data under the Apache License. Our notice is in `LICENSES/CC-BY-4.0-NOTICE.txt`.
+- What we changed: the four rows are written as four integers, nothing else. The rows are those of the file above, which are also the
+  submitted rows of the entry. The page shows first an equivalent canonical form, which differs. That these are their rows was compared
+  outside Lean. They have not reviewed or endorsed this.
 
 ## The preprint hexagon:2611.00637v1
 
